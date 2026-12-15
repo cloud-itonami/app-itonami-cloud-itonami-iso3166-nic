@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-nic
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nicpublicsectormarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-nic")
+  (:iri-base "https://itonami.cloud/ns/nic-public-sector-market-entry-compliance#")
+
+  (class :nic-public-sector-market-entry-compliance/ProcurementRegime
+    (:extends [:kotoba/Resource])
+    (:implements [:nic-public-sector-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :nic-public-sector-market-entry-compliance/entityId)
+    (:required [:nic-public-sector-market-entry-compliance/entityId :nic-public-sector-market-entry-compliance/regimeCode :nic-public-sector-market-entry-compliance/regimeName :nic-public-sector-market-entry-compliance/effectiveDate :nic-public-sector-market-entry-compliance/repealedPredecessorCode :nic-public-sector-market-entry-compliance/isActive])
+    (:invariant "For any iso3166Code, at most one ProcurementRegime with isActive=true may exist.")
+    (:meaning "Enforces that only one active ProcurementRegime may govern a given jurisdiction at any point in time."))
+
+  (class :nic-public-sector-market-entry-compliance/ProcurementEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:nic-public-sector-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :nic-public-sector-market-entry-compliance/entityId)
+    (:required [:nic-public-sector-market-entry-compliance/entityId :nic-public-sector-market-entry-compliance/entityName :nic-public-sector-market-entry-compliance/parentMinistry :nic-public-sector-market-entry-compliance/iso3166Code :nic-public-sector-market-entry-compliance/registrationDate])
+    (:invariant "If a BusinessRegistration and its linked TaxRegistration both exist, their rucNumber values must be identical.")
+    (:meaning "Ensures that the RUC number is consistent across BusinessRegistration and TaxRegistration records for the same entity."))
+
+  (class :nic-public-sector-market-entry-compliance/BusinessRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:nic-public-sector-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :nic-public-sector-market-entry-compliance/entityId)
+    (:required [:nic-public-sector-market-entry-compliance/entityId :nic-public-sector-market-entry-compliance/rucNumber :nic-public-sector-market-entry-compliance/sinareRegistrationNumber :nic-public-sector-market-entry-compliance/legalForm :nic-public-sector-market-entry-compliance/registrationDate :nic-public-sector-market-entry-compliance/isActive])
+    (:invariant "For any ProcurementRegime, the sequenceOrder values of its linked MarketEntryPhase records form a contiguous set starting from 1.")
+    (:meaning "Guarantees that MarketEntryPhase records within a regime maintain a valid, gap-free ordinal sequence."))
+
+  (class :nic-public-sector-market-entry-compliance/TaxRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:nic-public-sector-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :nic-public-sector-market-entry-compliance/entityId)
+    (:required [:nic-public-sector-market-entry-compliance/entityId :nic-public-sector-market-entry-compliance/rucNumber :nic-public-sector-market-entry-compliance/taxpayerName :nic-public-sector-market-entry-compliance/taxCategory :nic-public-sector-market-entry-compliance/registrationDate :nic-public-sector-market-entry-compliance/complianceStatus])
+    (:invariant "A ComplianceActor with a delegationDate more than 365 days in the past must not be referenced as an active assigned actor on any MarketEntry")
+    (:meaning "Prevents expired delegations from being treated as active authority."))
+
+  (class :nic-public-sector-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:nic-public-sector-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :nic-public-sector-market-entry-compliance/entityId)
+    (:required [:nic-public-sector-market-entry-compliance/entityId :nic-public-sector-market-entry-compliance/phaseCode :nic-public-sector-market-entry-compliance/phaseName :nic-public-sector-market-entry-compliance/sequenceOrder :nic-public-sector-market-entry-compliance/isMandatory :nic-public-sector-market-entry-compliance/estimatedDurationDays])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined phase in the market-entry compliance workflow for a business entity seeking to participate in public-sector procurement."))
+
+  (class :nic-public-sector-market-entry-compliance/ComplianceActor
+    (:extends [:kotoba/Resource])
+    (:implements [:nic-public-sector-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :nic-public-sector-market-entry-compliance/entityId)
+    (:required [:nic-public-sector-market-entry-compliance/entityId :nic-public-sector-market-entry-compliance/actorName :nic-public-sector-market-entry-compliance/actorRole :nic-public-sector-market-entry-compliance/affiliatedEntityId :nic-public-sector-market-entry-compliance/delegationDate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An actor (individual or organization) involved in the market-entry compliance process, such as a procurement officer, auditor, or business representative."))
+
+  (relation :nic-public-sector-market-entry-compliance/governsProcurementEntity
+    (:from :nic-public-sector-market-entry-compliance/ProcurementRegime)
+    (:to :nic-public-sector-market-entry-compliance/ProcurementEntity)
+    (:foreign-key :nic-public-sector-market-entry-compliance/entityId))
+
+  (relation :nic-public-sector-market-entry-compliance/holdsBusinessRegistration
+    (:from :nic-public-sector-market-entry-compliance/ProcurementEntity)
+    (:to :nic-public-sector-market-entry-compliance/BusinessRegistration)
+    (:foreign-key :nic-public-sector-market-entry-compliance/entityId))
+
+  (relation :nic-public-sector-market-entry-compliance/hasTaxRegistration
+    (:from :nic-public-sector-market-entry-compliance/BusinessRegistration)
+    (:to :nic-public-sector-market-entry-compliance/TaxRegistration)
+    (:foreign-key :nic-public-sector-market-entry-compliance/entityId))
+
+  (relation :nic-public-sector-market-entry-compliance/definesPhase
+    (:from :nic-public-sector-market-entry-compliance/ProcurementRegime)
+    (:to :nic-public-sector-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :nic-public-sector-market-entry-compliance/entityId))
+
+  (relation :nic-public-sector-market-entry-compliance/assignedToActor
+    (:from :nic-public-sector-market-entry-compliance/MarketEntryPhase)
+    (:to :nic-public-sector-market-entry-compliance/ComplianceActor)
+    (:foreign-key :nic-public-sector-market-entry-compliance/entityId))
+
+  (action :nic-public-sector-market-entry-compliance/register-business-entity
+    (:target :nic-public-sector-market-entry-compliance/BusinessRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new business registration record in SINARE for a commercial entity seeking market-entry compliance."))
+
+  (action :nic-public-sector-market-entry-compliance/validate-tax-compliance
+    (:target :nic-public-sector-market-entry-compliance/TaxRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Check and update the compliance status of a taxpayer registration against current DGR requirements."))
+
+  (action :nic-public-sector-market-entry-compliance/activate-procurement-phase
+    (:target :nic-public-sector-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a market-entry phase record to active status for an entity progressing through the procurement workflow."))
+
+  (action :nic-public-sector-market-entry-compliance/delegate-actor-authority
+    (:target :nic-public-sector-market-entry-compliance/ComplianceActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign or delegate procurement authority to a compliance actor linked to a specific entity or phase."))
+
+  (action :nic-public-sector-market-entry-compliance/retire-procurement-regime
+    (:target :nic-public-sector-market-entry-compliance/ProcurementRegime)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a procurement regime as inactive when it has been repealed or superseded by a newer law."))
+
+)
