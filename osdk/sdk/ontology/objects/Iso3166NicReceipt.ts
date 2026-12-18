@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementEntity } from './ProcurementEntity.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
+import type { Iso3166NicSchemeEntry } from './Iso3166NicSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementRegime {
+export namespace Iso3166NicReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'regimeCode'
-    | 'regimeName'
-    | 'repealedPredecessorCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly definedPhases: MarketEntryPhase.ObjectSet;
-    readonly governedEntities: ProcurementEntity.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166NicSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace ProcurementRegime {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace ProcurementRegime {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegimeCode'
+     *   display name: 'ReceiptId'
      */
-    readonly regimeCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegimeName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regimeName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepealedPredecessorCode'
+     *   display name: 'RootCid'
      */
-    readonly repealedPredecessorCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ProcurementRegime {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementRegime, ProcurementRegime.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166NicReceipt, Iso3166NicReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementRegime.Props = keyof ProcurementRegime.Props,
-  > = $Osdk.Instance<ProcurementRegime, OPTIONS, K>;
+    K extends keyof Iso3166NicReceipt.Props = keyof Iso3166NicReceipt.Props,
+  > = $Osdk.Instance<Iso3166NicReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementRegime.Props = keyof ProcurementRegime.Props,
+    K extends keyof Iso3166NicReceipt.Props = keyof Iso3166NicReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementRegime extends $ObjectTypeDefinition {
+export interface Iso3166NicReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementRegime';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166NicReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementRegime.ObjectSet;
-    props: ProcurementRegime.Props;
-    linksType: ProcurementRegime.Links;
-    strictProps: ProcurementRegime.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProcurementRegime';
-    description: 'A governing procurement law or regime (e.g., Ley No. 1238) that establishes the legal framework for public-sector contracting in Nicaragua.';
-    displayName: 'Procurement Regime';
+    objectSet: Iso3166NicReceipt.ObjectSet;
+    props: Iso3166NicReceipt.Props;
+    linksType: Iso3166NicReceipt.Links;
+    strictProps: Iso3166NicReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166NicReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-NIC.';
+    displayName: 'ISO3166-NIC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface ProcurementRegime extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      definedPhases: $ObjectMetadata.Link<MarketEntryPhase, true>;
-      governedEntities: $ObjectMetadata.Link<ProcurementEntity, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166NicSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface ProcurementRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface ProcurementRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegimeCode'
+       *   display name: 'ReceiptId'
        */
-      regimeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegimeName'
+       *   display name: 'RepositoryAnchorId'
        */
-      regimeName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepealedPredecessorCode'
+       *   display name: 'RootCid'
        */
-      repealedPredecessorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ProcurementRegime extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementRegime';
+    rid: 'ri.Iso3166NicReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementRegime = {
+export const Iso3166NicReceipt = {
   type: 'object',
-  apiName: 'ProcurementRegime',
+  apiName: 'Iso3166NicReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementRegime',
+    rid: 'ri.Iso3166NicReceipt',
   },
-} satisfies ProcurementRegime & { internalDoNotUseMetadata: { rid: string } } as ProcurementRegime;
+} satisfies Iso3166NicReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166NicReceipt;
